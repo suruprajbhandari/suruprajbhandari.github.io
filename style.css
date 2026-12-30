@@ -24,11 +24,17 @@
 :root {
   color-scheme: dark;
 
-  --bg:       #13100d;
-  --line:     #352e26;
-  --text:     #f0e9dd;
-  --text-2:   #bfb4a3;
-  --brass:    #bd9c63;   /* links and the current page only */
+  /* Black ground. Colour lives in the type, links and buttons. */
+  --bg:          #0b0a09;
+  --line:        #46301f;   /* tobacco */
+  --text:        #efe6d6;   /* bone */
+  --text-2:      #b3b077;   /* olive: labels and small notes */
+  --title:       #e2b750;   /* gold: the name and page titles */
+  --heading:     #dc935c;   /* cognac: headings */
+  --accent:      #e2b750;   /* gold: link lines and the current page */
+  --button:      #7c1d34;   /* merlot */
+  --button-hover: #972a45;
+  --button-text: #f6ecdc;
 
   --display:  'Libre Caslon Display', 'Big Caslon', Georgia, serif;
   --body:     'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
@@ -101,7 +107,7 @@ h1, h2, h3 {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -136,7 +142,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   min-height: 44px;
-  color: var(--text-2);
+  color: var(--text);
   font-size: 1rem;
   text-decoration: underline 1px transparent;
   text-underline-offset: 0.5em;
@@ -145,11 +151,11 @@ button:focus-visible {
 
 .nav__links a:hover,
 .nav__links a[aria-current] {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .nav__links a[aria-current] {
-  text-decoration-color: var(--brass);
+  text-decoration-color: var(--accent);
 }
 
 /* Menu button, phones only. The word follows aria-expanded. */
@@ -214,6 +220,7 @@ button:focus-visible {
   line-height: 1;
   letter-spacing: -0.012em;
   margin-left: -0.03em;
+  color: var(--title);
 }
 
 .opening p {
@@ -247,6 +254,7 @@ button:focus-visible {
 }
 
 .prose .lead {
+  color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.625rem, 2.4vw, 2.125rem);
   line-height: 1.35;
@@ -254,6 +262,7 @@ button:focus-visible {
 }
 
 .title {
+  color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.875rem, 3vw, 2.75rem);
   line-height: 1.15;
@@ -266,7 +275,7 @@ a.title {
 }
 
 a.title:hover {
-  text-decoration-color: var(--brass);
+  text-decoration-color: var(--accent);
 }
 
 .email {
@@ -282,20 +291,35 @@ a.title:hover {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  text-decoration: underline 1px var(--brass);
+  text-decoration: underline 1px var(--accent);
   text-underline-offset: 0.45em;
   transition: color var(--t);
 }
 
 .link:hover {
-  color: var(--brass);
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  background: var(--button);
+  color: var(--button-text);
+  transition: background-color var(--t);
+}
+
+.button:hover {
+  background: var(--button-hover);
 }
 
 .links {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2rem;
-  margin-top: 0.75rem;
+  gap: 0.5rem 2rem;
+  margin-top: 1.25rem;
 }
 
 /* Index: a whole ruled row that opens a page */
@@ -314,7 +338,7 @@ a.title:hover {
 }
 
 .index a:hover {
-  border-top-color: var(--brass);
+  border-top-color: var(--accent);
 }
 
 .index .title {
@@ -324,7 +348,7 @@ a.title:hover {
 }
 
 .index a:hover .title {
-  text-decoration-color: var(--brass);
+  text-decoration-color: var(--accent);
 }
 
 .index p {
@@ -358,6 +382,7 @@ a.title:hover {
   margin-left: -0.035em;
   padding-block: 3rem 0.3em;
   white-space: nowrap;
+  color: var(--title);
 }
 
 .home__statement {
@@ -369,6 +394,7 @@ a.title:hover {
 }
 
 .home__line {
+  color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.75rem, 2.6vw, 2.375rem);
   line-height: 1.25;
