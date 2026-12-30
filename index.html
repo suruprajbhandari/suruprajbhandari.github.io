@@ -4,35 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Primary SEO -->
   <title>Surup Rajbhandari</title>
   <meta name="description" content="Surup Rajbhandari — Computer Engineering student in Kathmandu, Nepal, interested in technology, software, and artificial intelligence.">
   <meta name="author" content="Surup Rajbhandari">
-
-  <!-- Canonical — points to intended custom domain. Update if domain changes. -->
   <link rel="canonical" href="https://suruprajbhandari.com.np/">
 
-  <!-- Open Graph -->
   <meta property="og:title"       content="Surup Rajbhandari">
   <meta property="og:description" content="Computer Engineering student in Kathmandu. Interested in technology, software, and AI.">
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://suruprajbhandari.com.np/">
 
-  <!-- Theme colour for mobile browsers -->
-  <meta name="theme-color" content="#0e0d0b">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Favicon -->
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="./style.css">
-
-  <!-- Structured data (Schema.org) -->
+  <link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,95 +54,46 @@
   </script>
 </head>
 
-<body data-page="home">
+<body>
 
-  <!-- Navigation -->
   <nav class="nav" aria-label="Main navigation">
     <div class="nav__inner">
-      <a href="./" class="nav__mark" aria-label="Surup Rajbhandari — Home">
-        <span class="nav__mark-ring"></span>
-        <span class="nav__mark-text">SR</span>
-      </a>
-
+      <p class="nav__mark">Kathmandu, Nepal</p>
       <button class="nav__toggle" id="navToggle"
-              aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-
+              aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"></button>
       <div class="nav__links" id="navLinks">
-        <a href="./"              data-page="home">Home</a>
-        <a href="./about/"        data-page="about">About</a>
-        <a href="./projects/"     data-page="projects">Projects</a>
-        <a href="./certificates/" data-page="certificates">Certificates</a>
-        <a href="./contact/"      data-page="contact">Contact</a>
+        <a href="/" aria-current="page">Home</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/certificates/">Certificates</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="home-hero page-enter" id="top">
-    <p class="home-hero__eyebrow">Kathmandu, Nepal &middot; Computer Engineering</p>
-    <h1 class="home-hero__title">Curious by nature.<br>Intentional by design.</h1>
-    <p class="home-hero__intro">I'm an incoming Computer Engineering student in Kathmandu with an interest in technology, software, and artificial intelligence. I enjoy exploring how things work, understanding the bigger picture, and discovering what can be built from an idea.</p>
-    <div class="home-hero__actions">
-      <a href="./about/"    class="btn btn--primary">About me</a>
-      <a href="./projects/" class="btn btn--ghost">See my work</a>
+  <main class="home">
+    <h1>Surup Rajbhandari</h1>
+    <div class="home__statement">
+      <p class="home__line">Curious by nature.<br>Intentional by design.</p>
+      <div class="home__intro">
+        <p>I'm an incoming Computer Engineering student in Kathmandu with an interest in technology, software, and artificial intelligence. I enjoy exploring how things work, understanding the bigger picture, and discovering what can be built from an idea.</p>
+        <div class="links"><a class="button" href="/about/">About me</a></div>
+      </div>
     </div>
-  </header>
+  </main>
 
-  <!-- Teaser sections -->
-  <div class="home-sections">
-
-    <!-- Currently building -->
-    <section class="home-section" aria-label="Currently building">
-      <p class="section-label">Currently building</p>
-      <div class="card card--warm reveal" style="max-width: 540px;">
-        <div class="project-teaser__header">
-          <span class="status status--progress">In progress</span>
-        </div>
-        <h2 class="project-teaser__title">Personal Website</h2>
-        <p class="project-teaser__desc">A personal website I'm developing to document my interests, learning, and work as I progress through Computer Engineering.</p>
-        <div class="project-teaser__footer">
-          <div class="tag-row">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-          </div>
-          <a href="./projects/" class="arrow-link">All projects &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interests -->
-    <section class="home-section" aria-label="Areas of interest">
-      <p class="section-label">What I'm interested in</p>
-      <div class="interest-area reveal">
-        <div class="interest-chips">
-          <span class="interest-chip">Technology &amp; AI</span>
-          <span class="interest-chip">Software</span>
-          <span class="interest-chip">Startups</span>
-          <span class="interest-chip">Building things</span>
-        </div>
-        <a href="./about/" class="arrow-link">More about me &rarr;</a>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__copy">&copy; <span id="year"></span> Surup Rajbhandari</p>
-      <nav class="footer__links" aria-label="Footer links">
+      <p>&copy; <span id="year">2026</span> Surup Rajbhandari</p>
+      <nav class="footer__links" aria-label="Profiles">
         <a href="https://www.linkedin.com/in/suruprajbhandari" target="_blank" rel="noreferrer noopener">LinkedIn</a>
-        <a href="https://github.com/suruprajbhandari"          target="_blank" rel="noreferrer noopener">GitHub</a>
-        <a href="https://www.instagram.com/surup_rjb"          target="_blank" rel="noreferrer noopener">Instagram</a>
-        <a href="https://linktr.ee/SurupRajbhandari"           target="_blank" rel="noreferrer noopener">Linktree</a>
-        <a href="./contact/">Contact</a>
+        <a href="https://github.com/suruprajbhandari" target="_blank" rel="noreferrer noopener">GitHub</a>
+        <a href="https://www.instagram.com/surup_rjb" target="_blank" rel="noreferrer noopener">Instagram</a>
+        <a href="https://linktr.ee/SurupRajbhandari" target="_blank" rel="noreferrer noopener">Linktree</a>
       </nav>
     </div>
   </footer>
 
-  <script src="./script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
