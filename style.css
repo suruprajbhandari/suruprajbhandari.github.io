@@ -1,43 +1,52 @@
 /* ============================================================
    SURUP RAJBHANDARI: personal website
    Shared stylesheet, used by every page
-   1 Tokens  2 Base  3 Navigation  4 Footer  5 Page parts
+   1 Tokens  2 Base  3 Navigation  4 Footer  Silk and foil  5 Page parts
    6 Home  7 Documents  8 Phones  9 Reduced motion
    ============================================================ */
 
 
 /* 1. TOKENS ================================================== */
 @font-face {
-  font-family: 'Libre Caslon Display';
-  src: url('/assets/fonts/libre-caslon-display.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Bodoni Moda';
+  src: url('/assets/fonts/bodoni-moda-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Hanken Grotesk';
-  src: url('/assets/fonts/hanken-grotesk.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Bodoni Moda';
+  src: url('/assets/fonts/bodoni-moda.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Marcellus';
+  src: url('/assets/fonts/marcellus.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
 
-  /* Black ground. Colour lives in the type, links and buttons. */
-  --bg:          #0b0a09;
-  --line:        #46301f;   /* tobacco */
-  --text:        #efe6d6;   /* bone */
-  --text-2:      #b3b077;   /* olive: labels and small notes */
-  --title:       #e2b750;   /* gold: the name and page titles */
-  --heading:     #dc935c;   /* cognac: headings */
-  --accent:      #e2b750;   /* gold: link lines and the current page */
-  --button:      #7c1d34;   /* merlot */
-  --button-hover: #972a45;
-  --button-text: #f6ecdc;
+  /* Black ground, merlot silk, gold foil */
+  --bg:       #070404;
+  --text:     #f3e9d8;   /* bone */
+  --label:    #dfa273;   /* cognac: labels and small notes */
+  --heading:  #f5d99b;   /* champagne */
+  --gold:     #e3b355;
+  --merlot:   #6d1026;
 
-  --display:  'Libre Caslon Display', 'Big Caslon', Georgia, serif;
-  --body:     'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --foil: linear-gradient(105deg,
+    #b27a2e 0%, #f3cf80 16%, #fff3cc 24%, #dda547 36%,
+    #a8702a 50%, #efc873 64%, #fff0c2 72%, #cf9640 86%, #b27a2e 100%);
+  --rule: linear-gradient(90deg, #a8732f, #6d1026 55%, transparent);
+
+  --display:  'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+  --body:     'Marcellus', 'Optima', 'Segoe UI', serif;
 
   --width:    1440px;
   --px:       clamp(1.25rem, 4.5vw, 4rem);
@@ -53,6 +62,7 @@
 }
 
 html {
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -63,12 +73,14 @@ html {
 body {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -107,7 +119,7 @@ h1, h2, h3 {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -151,11 +163,11 @@ button:focus-visible {
 
 .nav__links a:hover,
 .nav__links a[aria-current] {
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .nav__links a[aria-current] {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--gold);
 }
 
 /* Menu button, phones only. The word follows aria-expanded. */
@@ -185,7 +197,7 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 2rem;
-  color: var(--text-2);
+  color: var(--label);
   font-size: 0.9375rem;
 }
 
@@ -207,6 +219,36 @@ button:focus-visible {
 }
 
 
+/* SILK AND FOIL ============================================== */
+/* The still image shows first and stays if the live silk cannot run. */
+.silk {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: min(78vh, 50rem);
+  background: url('/assets/silk.webp') center / cover;
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / .55), #000 22%, #000 48%, transparent);
+  mask-image: linear-gradient(rgb(0 0 0 / .55), #000 22%, #000 48%, transparent);
+}
+
+.foil {
+  font-family: var(--display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 34;   /* keeps the hairlines visible */
+  background: var(--foil) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 2.4s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes foil {
+  from { background-position: 100% 0; }
+  to   { background-position: 12% 0; }
+}
+
+
 /* 5. PAGE PARTS ============================================== */
 
 /* Opening of every inner page */
@@ -215,12 +257,12 @@ button:focus-visible {
 }
 
 .opening h1 {
-  font-family: var(--display);
-  font-size: clamp(3.25rem, 8.5vw, 7.5rem);
-  line-height: 1;
-  letter-spacing: -0.012em;
-  margin-left: -0.03em;
-  color: var(--title);
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  /* room for slanted strokes and tails, which the foil would clip */
+  padding: 0 0.12em 0.18em 0.1em;
+  margin: 0 -0.12em -0.1em -0.1em;
 }
 
 .opening p {
@@ -228,7 +270,7 @@ button:focus-visible {
   max-width: 34ch;
   font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
   line-height: 1.5;
-  color: var(--text-2);
+  color: var(--text);
 }
 
 /* Ruled row: heading on the left, content on the right */
@@ -237,12 +279,13 @@ button:focus-visible {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 1.25rem 3rem;
   padding-block: clamp(2.25rem, 4.5vw, 4rem);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid;
+  border-image: var(--rule) 1;
 }
 
 .row > h2 {
   font-size: 1rem;
-  color: var(--text-2);
+  color: var(--label);
 }
 
 .prose {
@@ -254,6 +297,7 @@ button:focus-visible {
 }
 
 .prose .lead {
+  font-variation-settings: 'opsz' 16;
   color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.625rem, 2.4vw, 2.125rem);
@@ -262,6 +306,7 @@ button:focus-visible {
 }
 
 .title {
+  font-variation-settings: 'opsz' 20;
   color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.875rem, 3vw, 2.75rem);
@@ -269,13 +314,13 @@ button:focus-visible {
 }
 
 a.title {
-  text-decoration: underline 1px var(--line);
+  text-decoration: underline 1px var(--merlot);
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--t);
 }
 
 a.title:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--gold);
 }
 
 .email {
@@ -284,34 +329,35 @@ a.title:hover {
 }
 
 .note {
-  color: var(--text-2);
+  color: var(--label);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  text-decoration: underline 1px var(--accent);
+  text-decoration: underline 1px var(--gold);
   text-underline-offset: 0.45em;
   transition: color var(--t);
 }
 
 .link:hover {
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 1.75rem;
-  background: var(--button);
-  color: var(--button-text);
-  transition: background-color var(--t);
+  min-height: 52px;
+  padding: 0 2rem;
+  background: var(--foil) 12% 0 / 260% 100%;
+  color: #1d0a05;
+  font-size: 1.0625rem;
+  transition: background-position 0.7s cubic-bezier(.2, .7, .2, 1);
 }
 
 .button:hover {
-  background: var(--button-hover);
+  background-position: 88% 0;
 }
 
 .links {
@@ -329,16 +375,8 @@ a.title:hover {
   gap: 0.75rem 3rem;
   align-items: baseline;
   padding-block: clamp(1.75rem, 3.5vw, 3rem);
-  border-top: 1px solid var(--line);
-  transition: border-color var(--t);
-}
-
-.index li:last-child a {
-  border-bottom: 1px solid var(--line);
-}
-
-.index a:hover {
-  border-top-color: var(--accent);
+  border-top: 1px solid;
+  border-image: var(--rule) 1;
 }
 
 .index .title {
@@ -348,7 +386,7 @@ a.title:hover {
 }
 
 .index a:hover .title {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--gold);
 }
 
 .index p {
@@ -362,11 +400,17 @@ a.title:hover {
 
 .pairs p {
   margin-top: 0.35rem;
-  color: var(--text-2);
+  color: var(--label);
 }
 
 
 /* 6. HOME ==================================================== */
+body:has(.home) .silk {
+  height: 100%;
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / .55), #000 20%, #000 48%, transparent 84%);
+  mask-image: linear-gradient(rgb(0 0 0 / .55), #000 20%, #000 48%, transparent 84%);
+}
+
 /* One screen. The name sits low on an empty field, like a letterhead. */
 .home {
   display: flex;
@@ -375,14 +419,21 @@ a.title:hover {
 }
 
 .home h1 {
-  font-family: var(--display);
-  font-size: min(calc((100vw - 2 * var(--px)) / 6.72), 12.2rem);
+  font-size: min(calc((100vw - 2 * var(--px)) / 7.1), 10.9rem, 21vh);
   line-height: 1;
-  letter-spacing: -0.012em;
-  margin-left: -0.035em;
-  padding-block: 3rem 0.3em;
-  white-space: nowrap;
-  color: var(--title);
+  letter-spacing: -0.015em;
+  padding-block: 0.5rem 0.25em;
+}
+
+.home h1 span {
+  display: block;
+  width: fit-content;
+  padding: 0.05em 0.14em 0.27em 0.1em;
+  margin: 0 0 -0.32em -0.1em;
+}
+
+.home h1 span + span {
+  margin: 0 0 0 1.05em;
 }
 
 .home__statement {
@@ -390,10 +441,12 @@ a.title:hover {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 1.25rem 3rem;
   padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 5vh, 3.5rem);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid;
+  border-image: var(--rule) 1;
 }
 
 .home__line {
+  font-variation-settings: 'opsz' 20;
   color: var(--heading);
   font-family: var(--display);
   font-size: clamp(1.75rem, 2.6vw, 2.375rem);
@@ -411,8 +464,22 @@ a.title:hover {
 }
 
 
+/* Short laptop screens: keep home on one screen */
+@media (min-width: 721px) and (max-height: 800px) {
+  .home h1 { font-size: min(calc((100vw - 2 * var(--px)) / 7.1), 18.5vh); }
+  .home__statement { padding-block: 1.25rem 0.5rem; }
+  body:has(.home) .nav__inner { padding-block: 0.9rem; }
+  body:has(.home) .footer__inner { padding-block: 0.5rem; }
+}
+
+
 /* 8. PHONES ================================================== */
 @media (max-width: 720px) {
+  body:has(.home) .silk {
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / .55), #000 18%, #000 32%, rgb(0 0 0 / .35) 60%, transparent 75%);
+    mask-image: linear-gradient(rgb(0 0 0 / .55), #000 18%, #000 32%, rgb(0 0 0 / .35) 60%, transparent 75%);
+  }
+
   .nav__toggle {
     display: flex;
   }
@@ -426,7 +493,8 @@ a.title:hover {
     gap: 0;
     padding: 0 var(--px) 1.5rem;
     background: var(--bg);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid;
+  border-image: var(--rule) 1;
     display: none;
   }
 
@@ -437,7 +505,8 @@ a.title:hover {
   .nav__links a {
     min-height: 56px;
     font-size: 1.25rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid;
+  border-image: var(--rule) 1;
   }
 
   .row,
@@ -446,11 +515,12 @@ a.title:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The name breaks after "Surup" */
   .home h1 {
-    font-size: calc((100vw - 2 * var(--px)) / 4.3);
-    line-height: 0.98;
-    white-space: normal;
+    font-size: calc((100vw - 2 * var(--px)) / 5.9);
+  }
+
+  .home h1 span + span {
+    margin-left: -0.1em;
   }
 
   .footer__inner {
@@ -471,6 +541,7 @@ a.title:hover {
   }
 
   * {
+    animation: none !important;
     transition: none !important;
   }
 }

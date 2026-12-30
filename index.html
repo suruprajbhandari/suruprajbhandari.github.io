@@ -14,11 +14,11 @@
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://suruprajbhandari.com.np/">
 
-  <meta name="theme-color" content="#0b0a09">
+  <meta name="theme-color" content="#070404">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
   {
@@ -56,6 +56,8 @@
 
 <body>
 
+  <canvas class="silk" id="silk" aria-hidden="true"></canvas>
+
   <nav class="nav" aria-label="Main navigation">
     <div class="nav__inner">
       <p class="nav__mark">Kathmandu, Nepal</p>
@@ -72,7 +74,7 @@
   </nav>
 
   <main class="home">
-    <h1>Surup Rajbhandari</h1>
+    <h1><span class="foil">Surup </span><span class="foil">Rajbhandari</span></h1>
     <div class="home__statement">
       <p class="home__line">Curious by nature.<br>Intentional by design.</p>
       <div class="home__intro">
@@ -95,5 +97,6 @@
   </footer>
 
   <script src="/script.js"></script>
+  <script src="/silk.js"></script>
 </body>
 </html>
